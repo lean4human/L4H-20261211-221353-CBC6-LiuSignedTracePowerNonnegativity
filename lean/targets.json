@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-221353-CBC6-LiuSignedTracePowerNonnegativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be any positive integer and $S=\\{1,\\ldots,n\\}$. Let $|\\psi\\rangle$ be any normalized pure state in $(\\mathbb C^2)^{\\otimes n}$. For each $A\\subseteq S$, let $\\rho_A$ be the reduced density matrix of $|\\psi\\rangle$ on $A$. Is the following inequality true for every integer $K\\geq 3$ and every bit string $z=(z_i)_{i\\in S}\\in\\{0,1\\}^{S}$?\n\n$$\nq_K(z)=2^{-n}\\sum_{A\\subseteq S}(-1)^{\\sum_{i\\in A}z_i}\\operatorname{Tr}(\\rho_A^K)\\ \\geq\\ 0.\n$$",
+          "title": "Nonnegativity of signed sums of reduced-state trace powers",
+          "value": "The inequality asks for simultaneous sign control of all signed combinations in the Boolean Fourier transform of the subsystem trace powers. Such control would imply both of the paper's inequalities for generalized concentratable entanglement at integer orders."
+        },
+        "zh": {
+          "statement": "设 $n$ 为任意正整数，$S=\\{1,\\ldots,n\\}$，并取 $(\\mathbb C^2)^{\\otimes n}$ 中任意归一化纯态 $|\\psi\\rangle$。对每个 $A\\subseteq S$，令 $\\rho_A$ 为 $|\\psi\\rangle$ 在 $A$ 上的约化密度矩阵。对每个整数 $K\\geq 3$ 和每个位串 $z=(z_i)_{i\\in S}\\in\\{0,1\\}^{S}$，下列不等式是否成立？\n\n$$\nq_K(z)=2^{-n}\\sum_{A\\subseteq S}(-1)^{\\sum_{i\\in A}z_i}\\operatorname{Tr}(\\rho_A^K)\\ \\geq\\ 0.\n$$",
+          "title": "约化态幂迹的带符号和是否非负",
+          "value": "这一不等式要求子系统幂迹的布尔傅里叶变换在每个位串处都非负。若能证明这一点，即可推出论文中广义可集中纠缠在整数阶下的两条不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xiaoyu Liu",
+          "Johannes Knörzer",
+          "Zherui Jerry Wang",
+          "Jordi Tura"
+        ],
+        "locator": "Pages nineteen through twenty-one, appendix B, subsection two a, from equation B eight through the discussion following figure six.",
+        "path": "README.md",
+        "prior_credit": "Liu, Knörzer, Wang and Tura define the signed sum, prove that it vanishes for bit strings of odd Hamming weight, and discuss how to prove its general nonnegativity. They attribute the two-copy case to the parallel SWAP test in their reference twenty-one.",
+        "revision": "3a9e9bb8b768b0f58891cad3ae0ea98f001cb2e1",
+        "sha256": "c8055ca1346dee354a8e3010bda4af6435881d83e9469a3f45099b95b380e000"
+      },
+      "state": "preparing",
+      "target_digest": "ab3d79ffe544f78636e6079bd73288016df62ddb3ceca9a3dc097a655e70c272"
+    }
+  }
 }
