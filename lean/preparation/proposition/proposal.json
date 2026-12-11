@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be any positive integer and $S=\\{1,\\ldots,n\\}$. Let $|\\psi\\rangle$ be any normalized pure state in $(\\mathbb C^2)^{\\otimes n}$. For each $A\\subseteq S$, let $\\rho_A$ be the reduced density matrix of $|\\psi\\rangle$ on $A$. Is the following inequality true for every integer $K\\geq 3$ and every bit string $z=(z_i)_{i\\in S}\\in\\{0,1\\}^{S}$?",
+      "id": "system-size-and-order",
+      "lean_fragment": "  ∀ (n k : ℕ), 0 < n → 3 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $|\\psi\\rangle$ be any normalized pure state in $(\\mathbb C^2)^{\\otimes n}$.",
+      "id": "pure-state-and-normalization",
+      "lean_fragment": "  ∀ (ψ : (Fin n → Fin 2) → ℂ), Finset.univ.sum (fun w => ‖ψ w‖ ^ 2) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state satisfies $\\langle\\psi|\\psi\\rangle=1$, and $\\rho_A=\\operatorname{Tr}_{S\\setminus A}(|\\psi\\rangle\\langle\\psi|)$.",
+      "id": "subsystem-partial-trace",
+      "lean_fragment": "        let combine (x : ↥subsystem → Fin 2)\n            (y : {i : Fin n // i ∉ subsystem} → Fin 2) (i : Fin n) : Fin 2 :=\n          if h : i ∈ subsystem then x ⟨i, h⟩ else y ⟨i, h⟩\n        let reduced : Matrix (↥subsystem → Fin 2) (↥subsystem → Fin 2) ℂ :=\n          fun row column =>\n            Finset.univ.sum (fun y => ψ (combine row y) * star (ψ (combine column y)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The summation includes the empty subset, with $\\operatorname{Tr}(\\rho_\\varnothing^K)=1$. The power $\\rho_A^K$ is the ordinary integer matrix power.",
+      "id": "empty-subset-and-matrix-power",
+      "lean_fragment": "    let tracePower : ℝ :=\n      if subsystem = ∅ then 1 else\n        let combine (x : ↥subsystem → Fin 2)\n            (y : {i : Fin n // i ∉ subsystem} → Fin 2) (i : Fin n) : Fin 2 :=\n          if h : i ∈ subsystem then x ⟨i, h⟩ else y ⟨i, h⟩\n        let reduced : Matrix (↥subsystem → Fin 2) (↥subsystem → Fin 2) ℂ :=\n          fun row column =>\n            Finset.univ.sum (fun y => ψ (combine row y) * star (ψ (combine column y)))\n        (Matrix.trace (reduced ^ k)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every bit string $z=(z_i)_{i\\in S}\\in\\{0,1\\}^{S}$?",
+      "id": "all-bit-strings",
+      "lean_fragment": "  ∀ (z : Fin n → Fin 2),\n  let signedTracePower (subsystem : Finset (Fin n)) : ℝ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nq_K(z)=2^{-n}\\sum_{A\\subseteq S}(-1)^{\\sum_{i\\in A}z_i}\\operatorname{Tr}(\\rho_A^K)\\ \\geq\\ 0.\n$$",
+      "id": "signed-sum-and-inequality",
+      "lean_fragment": "    (-1 : ℝ) ^ (subsystem.sum (fun i => (z i).val)) * tracePower\n  0 ≤ ((Finset.univ : Finset (Fin n)).powerset.sum signedTracePower) / (2 : ℝ) ^ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3a9e9bb8b768b0f58891cad3ae0ea98f001cb2e1",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement makes the partial trace, the sign of each term, and the empty-subsystem convention explicit. It asks for nonnegativity at every bit string, for every normalized pure state of any positive number of qubits, and for every integer order from three onward.",
+      "credit": "Xiaoyu Liu, Johannes Knörzer, Zherui Jerry Wang, and Jordi Tura pose the general nonnegativity question in the first preprint version. Their appendix proves vanishing at odd Hamming weight and nonnegativity for at most three qubits. The authors credit Beckey, Gigena, Coles, and Cerezo for the two-copy case.",
+      "motivation": "The paper introduces these signed coefficients so that their nonnegativity would imply subsystem monotonicity and disjoint subadditivity of generalized concentratable entanglement at integer orders.",
+      "statement": "Let $n$ be any positive integer and $S=\\{1,\\ldots,n\\}$. Let $|\\psi\\rangle$ be any normalized pure state in $(\\mathbb C^2)^{\\otimes n}$. For each $A\\subseteq S$, let $\\rho_A$ be the reduced density matrix of $|\\psi\\rangle$ on $A$. Is the following inequality true for every integer $K\\geq 3$ and every bit string $z=(z_i)_{i\\in S}\\in\\{0,1\\}^{S}$?\n\n$$\nq_K(z)=2^{-n}\\sum_{A\\subseteq S}(-1)^{\\sum_{i\\in A}z_i}\\operatorname{Tr}(\\rho_A^K)\\ \\geq\\ 0.\n$$",
+      "title": "Nonnegativity of signed sums of reduced-state trace powers"
+    },
+    "zh": {
+      "contribution": "形式化陈述明确给出偏迹、各项符号和空子系统约定。它要求对任意正整数个量子比特的归一化纯态、任意三阶及以上的整数阶、以及每个位串验证相应系数的非负性。",
+      "credit": "Xiaoyu Liu、Johannes Knörzer、Zherui Jerry Wang 与 Jordi Tura 在预印本第一版提出一般非负性问题，并证明奇数个一的位串对应零，以及至多三个量子比特时的非负性。作者将两份拷贝的情形归功于 Beckey、Gigena、Coles 与 Cerezo。",
+      "motivation": "作者引入这些带符号系数，因为逐个位串的非负性可以推出广义可集中纠缠在整数阶下的子系统单调性与不交子系统次可加性。",
+      "statement": "设 $n$ 为任意正整数，$S=\\{1,\\ldots,n\\}$，并取 $(\\mathbb C^2)^{\\otimes n}$ 中任意归一化纯态 $|\\psi\\rangle$。对每个 $A\\subseteq S$，令 $\\rho_A$ 为 $|\\psi\\rangle$ 在 $A$ 上的约化密度矩阵。对每个整数 $K\\geq 3$ 和每个位串 $z=(z_i)_{i\\in S}\\in\\{0,1\\}^{S}$，下列不等式是否成立？\n\n$$\nq_K(z)=2^{-n}\\sum_{A\\subseteq S}(-1)^{\\sum_{i\\in A}z_i}\\operatorname{Tr}(\\rho_A^K)\\ \\geq\\ 0.\n$$",
+      "title": "约化态幂迹的带符号和是否非负"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-221353-CBC6-LiuSignedTracePowerNonnegativity",
+  "review_scope": {
+    "boundary_cases": "The empty subset contributes one, the full subsystem contributes the trace power of a pure projector, and the order includes three. The paper proves the zero-string case, vanishing at odd Hamming weight, and nonnegativity through three qubits.",
+    "correspondence": {
+      "conclusion": "The signed real sum of reduced-state trace powers over the full power set, divided by two to the number of qubits, is greater than or equal to zero for every such input.",
+      "correspondence": "The power-set symbol in the printed right side of equation B eight uses the lowercase subsystem label. Its product over all qubit labels, the full-system term in equation B nine, the complement pairing in Lemma Two, and equation B seventeen determine the full-system power set.",
+      "definitions": "The two basis vectors at each qubit give binary configurations. Tracing a pure-state projector over the complement gives the reduced matrix. Each term uses the real trace of its integer matrix power and the sign determined by the bit sum on that subset.",
+      "hypotheses": "The target ranges over a positive number of qubits, a normalized complex pure state, every integer order from three onward, and every binary string on the full system.",
+      "reviewer": "site-review-Fy0jsF10pacIrw3siUmpv2OWDzhxcAbaVq7PZBtJ84M",
+      "scope": "This is the appendix question on coefficient signs, an independent sufficient condition for both integer-order conjectures. The established two-copy case is outside the remaining interval encoded here.",
+      "source_statement": "In the first arXiv version the four authors introduce the signed coefficients in Appendix B, subsection two a, equation B eight, and explicitly discuss proving their nonnegativity after Figure Six."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines the matrices and their signed sum directly. The source correspondence uses Definition One and equations B eight, B nine and B seventeen in the fixed preprint.",
+    "domains": "The state amplitudes are complex functions on all binary configurations. The qubit count and order are natural numbers with the stated lower bounds, and a string assigns a bit to each qubit.",
+    "nonvacuity": "For every positive qubit count, a computational basis vector has unit norm. Orders from three onward exist, and the full string domain includes the all-zero string and each nonzero binary configuration.",
+    "preparer": "site-publication-3a9e9bb8b768b0f58891cad3ae0ea98f001cb2e1",
+    "reviewer": "site-review-Fy0jsF10pacIrw3siUmpv2OWDzhxcAbaVq7PZBtJ84M",
+    "source_sha256": "c8055ca1346dee354a8e3010bda4af6435881d83e9469a3f45099b95b380e000",
+    "target_digest": "ab3d79ffe544f78636e6079bd73288016df62ddb3ceca9a3dc097a655e70c272"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xiaoyu Liu",
+      "Johannes Knörzer",
+      "Zherui Jerry Wang",
+      "Jordi Tura"
+    ],
+    "locator": "Pages nineteen through twenty-one, appendix B, subsection two a, from equation B eight through the discussion following figure six.",
+    "path": "README.md",
+    "prior_credit": "Liu, Knörzer, Wang and Tura define the signed sum, prove that it vanishes for bit strings of odd Hamming weight, and discuss how to prove its general nonnegativity. They attribute the two-copy case to the parallel SWAP test in their reference twenty-one.",
+    "revision": "3a9e9bb8b768b0f58891cad3ae0ea98f001cb2e1",
+    "sha256": "c8055ca1346dee354a8e3010bda4af6435881d83e9469a3f45099b95b380e000"
+  },
+  "source_digest": "c8055ca1346dee354a8e3010bda4af6435881d83e9469a3f45099b95b380e000",
+  "sources": {
+    "README.md": {
+      "sha256": "c8055ca1346dee354a8e3010bda4af6435881d83e9469a3f45099b95b380e000"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 0 < n → 3 ≤ k →\n  ∀ (ψ : (Fin n → Fin 2) → ℂ), Finset.univ.sum (fun w => ‖ψ w‖ ^ 2) = 1 →\n  ∀ (z : Fin n → Fin 2),\n  let signedTracePower (subsystem : Finset (Fin n)) : ℝ :=\n    let tracePower : ℝ :=\n      if subsystem = ∅ then 1 else\n        let combine (x : ↥subsystem → Fin 2)\n            (y : {i : Fin n // i ∉ subsystem} → Fin 2) (i : Fin n) : Fin 2 :=\n          if h : i ∈ subsystem then x ⟨i, h⟩ else y ⟨i, h⟩\n        let reduced : Matrix (↥subsystem → Fin 2) (↥subsystem → Fin 2) ℂ :=\n          fun row column =>\n            Finset.univ.sum (fun y => ψ (combine row y) * star (ψ (combine column y)))\n        (Matrix.trace (reduced ^ k)).re\n    (-1 : ℝ) ^ (subsystem.sum (fun i => (z i).val)) * tracePower\n  0 ≤ ((Finset.univ : Finset (Fin n)).powerset.sum signedTracePower) / (2 : ℝ) ^ n\n",
+    "state": "preparing",
+    "target_digest": "ab3d79ffe544f78636e6079bd73288016df62ddb3ceca9a3dc097a655e70c272"
+  },
+  "target_id": "proposition"
+}
