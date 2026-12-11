@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One qubit and order three are included. Composite orders are included, as specified after equation B eight.",
+      "clause": "system-size-and-order",
+      "conclusion": "At every admissible size and order, the subsequent universal statement requires the signed trace-power coefficient to be nonnegative.",
+      "definitions": "The system labels from one through the qubit count correspond bijectively to the elements of the finite Lean index type.",
+      "dependencies": "This uses natural-number order in Mathlib. The preprint uses a positive number of qubits and a tensor power over integer copies.",
+      "hypotheses": "The two inequalities in Lean give exactly the lower bounds on qubit count and integer order in the frozen statement.",
+      "nonvacuity": "A one-qubit system and the order three meet both size and order hypotheses, and each higher order is admissible.",
+      "quantifiers": "The universal natural-number binders cover every positive system size and every integer order at least three.",
+      "scope_and_credit": "Liu, Knörzer, Wang, and Tura credit the two-copy case to reference twenty-one. The frozen order bound retains the remaining integer question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit constraint excludes the zero vector and permits arbitrary phases and zero entries in admissible vectors.",
+      "clause": "pure-state-and-normalization",
+      "conclusion": "The coefficient bound is required for every unit pure-state vector, with no restriction on its individual amplitudes beyond normalization.",
+      "definitions": "A pure-state vector in the computational basis has one complex amplitude per bit string. Its inner product with itself is the sum of squared norms.",
+      "dependencies": "The encoding uses the complex norm, a finite sum over all configurations, and the standard computational basis interpretation of the n-qubit tensor product.",
+      "hypotheses": "The equation in the binder requires the sum of squared norms to be exactly one, matching the normalized ket in the statement and assumptions.",
+      "nonvacuity": "A computational basis vector has one amplitude equal to one and all other entries zero, so the normalization hypothesis is attainable at every size.",
+      "quantifiers": "The amplitude function is universally quantified over all complex-valued functions on the binary configurations of the system.",
+      "scope_and_credit": "Definition One in the preprint supplies the pure-state setting. The argument in the appendix ranges over those states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the full system there is one assignment on the empty complement, giving the full pure-state projector. Lean handles the empty subsystem with its explicit scalar value.",
+      "clause": "subsystem-partial-trace",
+      "conclusion": "Each nonempty subsystem contributes the matrix produced by the stated partial trace of the pure-state density matrix.",
+      "definitions": "The function combine joins a subsystem assignment with a complement assignment. The matrix sums the row amplitude times the conjugated column amplitude over a shared complement assignment.",
+      "dependencies": "This uses Mathlib finite sums, complex conjugation, and matrices. The entrywise construction is the partial trace in the computational basis.",
+      "hypotheses": "The density operator is the projector of the unit vector already bound in the theorem. Complement indices are exactly the labels outside the selected subset.",
+      "nonvacuity": "Every subsystem and complement admits the all-zero assignment. The finite sums also apply to a computational basis state.",
+      "quantifiers": "The reduction is defined for each subsystem selected by the global sum. Matrix rows and columns range over all binary assignments within that subsystem.",
+      "scope_and_credit": "The paper introduces each reduced density matrix in Definition One and uses it as the trace-power input in equation B eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty branch is one and its zero sign exponent gives a positive contribution. The full-system projector also has trace power one.",
+      "clause": "empty-subset-and-matrix-power",
+      "conclusion": "The resulting real weight equals the reduced-state trace power in the source, including the stated value for the empty subset.",
+      "definitions": "The empty trace is the real number one. For nonempty subsets Lean takes an ordinary matrix power and the real part of its trace.",
+      "dependencies": "The relevant operations are the natural matrix power, matrix trace, and the real part of a complex number from Mathlib.",
+      "hypotheses": "A reduced density matrix of a pure state is Hermitian and positive semidefinite, so its integer-power trace lies in the real numbers.",
+      "nonvacuity": "The power set contains the empty subset for every admitted system size. Its convention is used even for the smallest admissible system.",
+      "quantifiers": "The trace value is assigned to every selected subset. Each nonempty matrix uses the same natural order already chosen in the universal binder.",
+      "scope_and_credit": "The preprint stipulates the empty trace immediately after equation one. It retains this term explicitly in equation B nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero string, odd-weight strings, and nonzero even-weight strings all lie in the target domain.",
+      "clause": "all-bit-strings",
+      "conclusion": "The inequality is required pointwise at each string, including the strings whose signs give cancellation or require a nontrivial bound.",
+      "definitions": "A finite bit value is read as zero or one. Its sum on a subsystem determines the parity used by the signed trace power.",
+      "dependencies": "The bit representation uses finite index types. The source specifies binary strings on all labels immediately after equation B eight.",
+      "hypotheses": "The binary string can be chosen independently of the normalized pure state and the fixed admissible integer order.",
+      "nonvacuity": "The all-zero string exists at every size, and for a one-qubit system the single bit can also take the value one.",
+      "quantifiers": "The binder runs over every function from the full qubit label type to its two-element bit type, giving all bit strings of length equal to the system size.",
+      "scope_and_credit": "Lemma Two proves vanishing at odd weight. The original authors still ask about universal coefficient nonnegativity after Figure Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the full and empty subsets appear in the sum. The empty exponent is zero and the all-zero string assigns a positive sign to every term.",
+      "clause": "signed-sum-and-inequality",
+      "conclusion": "The proposition places zero on the left of a less-than-or-equal relation with the signed normalized sum on the right, equivalent to the displayed direction.",
+      "definitions": "The real sign is minus one to the natural sum of the selected bits. The total is divided by two to the number of qubits.",
+      "dependencies": "Equation B nine and the complement pairing in Lemma Two fix the global power set. Mathlib provides the finite sum, sign power, and division.",
+      "hypotheses": "All terms use the same normalized pure state and integer order. The real denominator is positive for every admitted qubit count.",
+      "nonvacuity": "A basis state at one qubit and order three gives coefficient one at the zero string and zero at the one string, illustrating both admissibility and equality at the boundary.",
+      "quantifiers": "The concluded inequality is universal in the preceding system size, order, state and string. Its sum runs over all subsets of the full system.",
+      "scope_and_credit": "The coefficient inequality is posed independently in Appendix B after Figure Six. Equation B eight presents its nonnegativity as sufficient for the two integer-order conjectures.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "15e156e32818992e0f93724f7c6b84845ce9a47c0233dfa4bcd9c2fc255eead5",
+  "repository": "lean4human/L4H-20261211-221353-CBC6-LiuSignedTracePowerNonnegativity",
+  "reviewer_operation": "site-review-Fy0jsF10pacIrw3siUmpv2OWDzhxcAbaVq7PZBtJ84M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript and Lean anchors account for the full positive qubit domain, all complex unit pure states, all integer orders still at issue, and each full-system binary string. They cover the partial trace over each complement, the empty-subsystem convention, the ordinary integer matrix power, its real trace, the parity sign, the whole power set, the normalization factor, and the direction of the inequality. Definition One, equations B eight to B ten, and the discussion after Figure Six establish the intended scope. The global operator product, the full and empty terms in equation B nine, and the global complement pairing correct the lowercase power-set label printed in equation B eight. The appendix explicitly discusses proving this standalone condition and establishes the two-copy case separately. The proof of the related real-order refutation uses an order outside the integer domain and leaves this coefficient question open within the cited evidence.",
+  "source_digest": "c8055ca1346dee354a8e3010bda4af6435881d83e9469a3f45099b95b380e000",
+  "target_id": "proposition"
+}
