@@ -24,6 +24,30 @@
           "value": "这一不等式要求子系统幂迹的布尔傅里叶变换在每个位串处都非负。若能证明这一点，即可推出论文中广义可集中纠缠在整数阶下的两条不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty subset contributes one, the full subsystem contributes the trace power of a pure projector, and the order includes three. The paper proves the zero-string case, vanishing at odd Hamming weight, and nonnegativity through three qubits.",
+        "correspondence": {
+          "conclusion": "The signed real sum of reduced-state trace powers over the full power set, divided by two to the number of qubits, is greater than or equal to zero for every such input.",
+          "correspondence": "The power-set symbol in the printed right side of equation B eight uses the lowercase subsystem label. Its product over all qubit labels, the full-system term in equation B nine, the complement pairing in Lemma Two, and equation B seventeen determine the full-system power set.",
+          "definitions": "The two basis vectors at each qubit give binary configurations. Tracing a pure-state projector over the complement gives the reduced matrix. Each term uses the real trace of its integer matrix power and the sign determined by the bit sum on that subset.",
+          "hypotheses": "The target ranges over a positive number of qubits, a normalized complex pure state, every integer order from three onward, and every binary string on the full system.",
+          "reviewer": "site-review-Fy0jsF10pacIrw3siUmpv2OWDzhxcAbaVq7PZBtJ84M",
+          "scope": "This is the appendix question on coefficient signs, an independent sufficient condition for both integer-order conjectures. The established two-copy case is outside the remaining interval encoded here.",
+          "source_statement": "In the first arXiv version the four authors introduce the signed coefficients in Appendix B, subsection two a, equation B eight, and explicitly discuss proving their nonnegativity after Figure Six."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines the matrices and their signed sum directly. The source correspondence uses Definition One and equations B eight, B nine and B seventeen in the fixed preprint.",
+        "domains": "The state amplitudes are complex functions on all binary configurations. The qubit count and order are natural numbers with the stated lower bounds, and a string assigns a bit to each qubit.",
+        "evidence": {
+          "audit_sha256": "9412b6de3bcaf422efbe0313393086804eddf71765644b2e8093068ded91c2b9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "15e156e32818992e0f93724f7c6b84845ce9a47c0233dfa4bcd9c2fc255eead5"
+        },
+        "nonvacuity": "For every positive qubit count, a computational basis vector has unit norm. Orders from three onward exist, and the full string domain includes the all-zero string and each nonzero binary configuration.",
+        "preparer": "site-publication-3a9e9bb8b768b0f58891cad3ae0ea98f001cb2e1",
+        "reviewer": "site-review-Fy0jsF10pacIrw3siUmpv2OWDzhxcAbaVq7PZBtJ84M",
+        "source_sha256": "c8055ca1346dee354a8e3010bda4af6435881d83e9469a3f45099b95b380e000",
+        "target_digest": "ab3d79ffe544f78636e6079bd73288016df62ddb3ceca9a3dc097a655e70c272"
+      },
       "source": {
         "authors": [
           "Xiaoyu Liu",
@@ -37,7 +61,7 @@
         "revision": "3a9e9bb8b768b0f58891cad3ae0ea98f001cb2e1",
         "sha256": "c8055ca1346dee354a8e3010bda4af6435881d83e9469a3f45099b95b380e000"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ab3d79ffe544f78636e6079bd73288016df62ddb3ceca9a3dc097a655e70c272"
     }
   }
